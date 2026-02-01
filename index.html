@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshi ❤️</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffe0e6; /* light pink */
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 25px;
+    max-width: 360px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    line-height: 1.3;
+  }
+
+  button {
+    width: 80%;
+    padding: 14px;
+    margin: 10px auto;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    display: block;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+  }
+
+  #yes { background: #ff4d6d; color: white; }
+  #yes:active { transform: scale(1.1); }
+  #no { background: #eee; }
+
+  /* Heart animation */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: #ff4d6d;
+    pointer-events: none;
+    animation: floatUp 3s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+  }
+
+  /* Hide iframe */
+  #songFrame {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Harshi 💖<br>Will you be my Valentine?</h1>
+  <button id="yes" onclick="yesClicked()">Yes 💕</button>
+  <button id="no" ontouchstart="moveNo()" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById('no');
+
+  // No button moves playfully
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  // Floating hearts function
+  function createHearts() {
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+      heart.innerText = '💖';
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 3000);
+    }, 300);
+  }
+
+  // Yes button click
+  function yesClicked() {
+    document.body.innerHTML = `
+      <h1 style="color:#ff4d6d; font-size:2rem; text-align:center;">
+        Yayyy Harshi!!! 💖🥰<br>
+        Aajkal tere mere pyar ke charche 🎶
+      </h1>
+      <iframe id="songFrame" src="https://www.youtube.com/embed/VjLU575VhPk?autoplay=1&loop=1&playlist=VjLU575VhPk&controls=0&mute=0" 
+        allow="autoplay" style="position:absolute;width:0;height:0;border:0;"></iframe>
+    `;
+    createHearts();
+  }
+</script>
+
+</body>
+</html>
